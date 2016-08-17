@@ -1,6 +1,6 @@
 ## Windows
 
-#### Install Python 3.5, PyQt5, vtk 7, SimpleITK 0.10.0 (2016, August 17)
+### Install Python 3.5, PyQt5, vtk 7, SimpleITK 0.10.0 (2016, August 17)
 
 1. Install Python 3.5
   * www.python.org
