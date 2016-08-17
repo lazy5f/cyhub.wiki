@@ -24,7 +24,7 @@
   * https://github.com/Homebrew/homebrew-python/issues/234
   * ```$ sudo xcode-select --install```
 
-1. Install homebrew
+1. Install homebrew **(do not use ```sudo```!)**
   * http://brew.sh/
   * ```$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"```
 
