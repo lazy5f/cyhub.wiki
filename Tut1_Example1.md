@@ -79,7 +79,7 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 ### Cone.py (Block)
 * 모든 Block Class는 metaclass로 Block_meta를 사용 하여야 합니다.
 * VTK를 활용한 Remote Rendering 지원을 위해서는 Vtk_image_holder를 상속 받아 사용합니다.
-* Vtk_image_holder의 Renderer에 VTK Actor를 연결하여 사용할 수 있습니다.
+* Vtk_image_holder의 Renderer에 VTK Actor를 연결하여 VTK 파이프라인을 구성 할 수 있습니다.
 
 ```
 from cyhub import cy_vtk
