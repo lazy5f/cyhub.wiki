@@ -54,12 +54,9 @@ def app_spec():
 
 ```python
 from PyQt5 import QtWidgets
-
 from cyhub.block import Block_meta, cyhub_slot
 
-
 class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
-
     def __init__(self, *args, **kwds):
         super().__init__(*args, **kwds)
 
