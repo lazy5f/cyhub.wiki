@@ -1,5 +1,5 @@
 
-### Tutorial1 Image
+### Tutorial1 Demo Image
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorial1.png]]
 
 ===
