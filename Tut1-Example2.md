@@ -94,6 +94,9 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 ```
 
 ### Cone.py (Block)
+* 색상을 입력받아 Cone의 색상을 변경하는 change_color method를 생성합니다.
+* @cyhub_slot() decorator를 사용하여 on_change_color_random 슬롯을 생성 합니다.  
+on_change_color_random에서는 random으로 색상을 변경합니다.
 
 ```python
 from cyhub import cy_vtk
