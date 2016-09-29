@@ -45,11 +45,12 @@ def app_spec():
 ```
 
 # Block Implementation
-### MainWindow.py (MainBlock)
+### MainWindow.py (Main Block)
   * 모든 Block Class는 metaclass로 Block_meta를 사용 하여야 합니다.
   * Main Block Class는 QtWidgets의 QMainWindow를 상속받아 사용합니다.
   * Block Class의 initialize() method는 app composition을 마친 후에 호출 됩니다. 
   * 즉, 'self.cone'과 같은 R(reference)는 initialize()가 호출 되는 시점부터 사용 가능 합니다.
+  * Qt Layout을 활용하여 MainFrame을 구성 할 수 있습니다.
 
 ```
 from PyQt5 import QtWidgets
@@ -73,4 +74,19 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 
         # Show.
         self.show()
+```
+
+### Cone.py (Block)
+  * 모든 Block Class는 metaclass로 Block_meta를 사용 하여야 합니다.
+
+```
+from cyhub import cy_vtk
+from cyhub.block import Block_meta
+
+class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
+
+    def __init__(self, *args, **kwds):
+        super().__init__(*args, **kwds)
+        self.cone = cy_vtk.actor_cone()
+        self.ren.AddActor(self.cone)
 ```
