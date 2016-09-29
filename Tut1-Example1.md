@@ -110,8 +110,28 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 
 
 # How to run a Local-App
-1. app_cfg 설정
-1. run cyapp.py
+* app_cfg 설정
+  * Open cyapp_cfg.py
+  * coord, mgr는 None으로 지정
+  * cycode_prefix는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+  * app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정
+
+```python
+# cyapp configure
+coord_addr = None
+mgr_addr = None
+conn_trace_message = True
+
+cycode_prefix = '_tutorials._tutorial1.example1'
+
+# Specify this for running manager.
+cyres_path = '_cyres'
+
+app = 'HelloCyhub', [], {}
+```
+
+* run cyapp.py
+  * cyapp.py 파일을 실행
 
 
 # How to run a Cloud-App
