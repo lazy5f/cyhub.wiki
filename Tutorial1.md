@@ -8,8 +8,11 @@ Example1~4는 Cyhub를 활용하여 App을 구성하고 구현하는데 사용 �
 * coord_config/mgr_config/app_config 설정에 따른 Local-App/Cloud-App 구성 방법
 
 ### [[Tut1_Example2]] : Signal/Slot
-* cyhub_slot 활용 방법
+* 'cyhub_slot' decorator 활용 방법
 
 ### [[Tut1_Example3]] : Signal/Slot with arguments
+* 'cyhub_slot' decorator 활용 방법
 
 ### [[Tut1_Example4]] : Method Call (Async Call)
+* 'cyhub_method' decorator 활용 방법
+* Async Method Call
