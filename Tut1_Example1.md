@@ -10,6 +10,7 @@
 >>>> * MainWindow.py
 >>>> * Cone.py
 
+
 # Application Specification
 
 아래와 같이 app_spec 파일의 각 항목들을 지정하여 다양한 Block 활용이 가능한 App을 구성 할 수 있습니다.
@@ -43,6 +44,7 @@ def app_spec():
 
     return t, B, C, D, R, S
 ```
+
 
 # Block Implementation
 ### MainWindow.py (Main Block)
@@ -92,3 +94,11 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
         self.cone = cy_vtk.actor_cone()
         self.ren.AddActor(self.cone)
 ```
+
+
+# How to run a Local-App
+1. app_cfg 설정
+1. run cyapp.py
+
+
+# How to run a Cloud-App
