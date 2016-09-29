@@ -110,11 +110,12 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 
 
 # How to run a Local-App
-* app_cfg 설정
-  * Open cyapp_cfg.py
-  * coord, mgr는 None으로 지정
-  * cycode_prefix는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-  * app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정
+### app_cfg 설정
+* coord, mgr는 None으로 지정 합니다.
+* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로를 지정 합니다. ('/' 대신 '.'으로 디렉토리 구분)
+* app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정 합니다.
+
+##### cyapp_cfg.py
 
 ```python
 # cyapp configure
@@ -130,10 +131,53 @@ cyres_path = '_cyres'
 app = 'HelloCyhub', [], {}
 ```
 
-* run cyapp.py
-  * cyapp.py 파일을 실행
+### App 실행
+* cyapp.py 파일 실행
 
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex1.png]]
 
 
 # How to run a Cloud-App
+
+### coord_cfg 설정
+* coordinator로 사용 되고 있는 현재 Machine의 IP와 사용 가능한 Port를 server_addr에 입력 합니다.  
+ex) server_addr = ('211.106.178.85', 8080)
+* run_mgr는 True로 설정하여 Coordinator에서 Manager를 생성 하도록 합니다.
+* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로 지정 합니다. ('/' 대신 '.'으로 디렉토리 구분)
+
+##### cycoord_cfg.py
+```python
+# cycoord configure
+
+server_addr = ('xxx.xxx.xxx.xxx', 8080)
+conn_trace_message = True
+
+run_mgr = True
+
+# Specify these for running manager.
+cycode_prefix = '_tutorials._tutorial1.example1'
+cyres_path = '_cyres'
+```
+
+### app_cfg 설정
+* 위에서 설정한 coordinator machine의 접속 정보를 coord_addr에 입력합니다.  
+  ex) coord_addr = ('211.106.178.85', 8080)
+* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로 지정 합니다. ('/' 대신 '.'으로 디렉토리 구분)
+* app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정 합니다.
+
+#####cyapp_cfg.py
+```python
+# cyapp configure
+
+coord_addr = ('xxx.xxx.xxx.xxx', 8080)
+mgr_addr = None
+conn_trace_message = True
+
+cycode_prefix = '_tutorials._tutorial1.example1'
+
+# Specify this for running manager.
+cyres_path = '_cyres'
+
+app = 'HelloCyhub', [], {}
+```
+
