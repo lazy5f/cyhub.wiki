@@ -23,7 +23,7 @@
 * **R**(Reference) : 'main' Block에서 'cone_view' Block을 'view' 라는 별칭으로 사용
 * **S**(Slot) : -
 
-```
+```python
 def app_spec():
     t = 'Hello Cyhub'
 
