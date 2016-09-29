@@ -30,7 +30,7 @@
 
 ### HelloCyhub.py
 * **t**(title) : Application Title은  'Hello Cyhub'으로 사용
-* **B**(Block) : 'MainWindow' Block의 이름은 'main'으로, 'Cone' Block의 이름은 'cone_view'으로 사용
+* **B**(Block) : 'MainWindow'의 별칭을 'main'으로, 'Cone'의 별칭을 'cone_view'으로 사용
 * **C**(Connectivity) : -
 * **D**(Data) : -
 * **R**(Reference) : 'main' Block에서 'cone_view' Block을 'view' 라는 별칭으로 사용
