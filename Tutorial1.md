@@ -6,19 +6,19 @@
 
 Example1~4는 Cyhub를 활용하여 App을 구성하고 구현하는데 사용 될 기반 지식을 순차적으로 학습 할 수 있도록 소개하고 있습니다.
 
-### [[Tut1_Example1]] : Basic
+### [[Tut1 Example1]] : Basic
 * App_spec 작성 방법
 * Block을 구현 방법
 * Remote Rendering 지원을 위한 vtk_image_holder 활용 방법
 * coord_config/mgr_config/app_config 설정에 따른 Local-App/Cloud-App 구성 방법
 
-### [[Tut1_Example2]] : Signal/Slot
+### [[Tut1 Example2]] : Signal/Slot
 * 'cyhub_slot' decorator 활용 방법
 
-### [[Tut1_Example3]] : Signal/Slot with arguments
+### [[Tut1 Example3]] : Signal/Slot with arguments
 * 'cyhub_slot' decorator 활용 방법
 
-### [[Tut1_Example4]] : Method Call (Async Call)
+### [[Tut1 Example4]] : Method Call (Async Call)
 * 'cyhub_method' decorator 활용 방법
 * Async Method Call
 
