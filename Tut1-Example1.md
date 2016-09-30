@@ -106,8 +106,8 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 # How to run a Local-App
 ### app_cfg 설정
 * coord, mgr는 None으로 지정
-* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로를 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정
+* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로를 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* ```app```은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정
 
 ##### cyapp_cfg.py
 
