@@ -21,7 +21,7 @@
 
 # Application Specification
 ### HelloCyhub.py
-* **S**(Slot) : 'main'의 'btn_change_color_random' 버튼에서 'clicked' signal과 'cone_view'의 'on_change_color_random' 슬롯을 연결 시킵니다.
+* **S**(Slot) : 'main'의 'btn_change_color_random' 버튼에서 'clicked' signal과 'cone_view'의 'on_change_color_random' 슬롯을 연결
 
 ```python
 def app_spec():
@@ -48,9 +48,10 @@ def app_spec():
 
 # Block
 ### MainWindow.py (Main Block)
-* Cone의 색상을 변경 할 self.btn_change_color_random 버튼을 생성 합니다.
-* 버튼과 연결할 on_change_color_random 슬롯을 생성 합니다.
-* 슬롯에서 발생하는 Log Message를 출력 할 TextEdit를 생성 합니다.
+* Cone 색상을 변경 할 ```btn_change_color_random``` 버튼 생성
+* 버튼과 연결할 ```on_change_color_random``` 슬롯 생성
+* cyhub에서 Slot 생성은 ```@cyhub_slot()``` decorator를 사용
+* 슬롯에서 발생하는 Log Message를 출력 할 TextEdit 생성
 
 ```python
 from PyQt5 import QtWidgets
@@ -91,9 +92,9 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 ```
 
 ### Cone.py (Block)
-* 색상을 입력받아 Cone의 색상을 변경하는 change_color method를 생성합니다.
-* @cyhub_slot() decorator를 사용하여 on_change_color_random 슬롯을 생성 합니다.  
-on_change_color_random에서는 random으로 색상을 변경합니다.
+* ```change_color``` method 생성 : 색상을 입력받아 Cone 색상을 변경
+* ```on_change_color_random``` Slot 생성 : random으로 색상 생성하여 ```change_color``` 호출
+* cyhub에서 Slot 생성은 ```@cyhub_slot()``` decorator를 사용
 
 ```python
 from cyhub import cy_vtk
