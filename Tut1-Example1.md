@@ -55,11 +55,11 @@ def app_spec():
 
 # Block Implementation
 ### MainWindow.py (Main Block)
-* 모든 Block Class는 metaclass로 Block_meta를 사용 하여야 합니다.
-* Main Block Class는 QtWidgets의 QMainWindow를 상속받아 사용합니다.
-* Block Class의 initialize() method는 app composition을 마친 후에 호출 됩니다.  
-즉, 'self.cone'과 같은 R(reference)는 initialize()가 호출 되는 시점부터 사용 가능 합니다.
-* Qt Layout, Widget을 활용하여 MainFrame을 구성 할 수 있습니다.
+* 모든 Block Class는 metaclass로 Block_meta를 사용
+* Main Block Class는 QtWidgets의 QMainWindow를 상속
+* Block Class의 ```initialize()``` method는 app composition을 마친 후에 호출  
+즉, ```self.cone```과 같은 R(reference)는 ```initialize()```가 호출 되는 시점부터 사용 가능
+* Qt Layout, Widget을 활용하여 MainFrame을 구성
 
 ```python
 from PyQt5 import QtWidgets
@@ -86,9 +86,9 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 ```
 
 ### Cone.py (Block)
-* 모든 Block Class는 metaclass로 Block_meta를 사용 하여야 합니다.
-* VTK를 활용한 Remote Rendering 지원을 위해서는 Vtk_image_holder를 상속 받아 사용합니다.
-* Vtk_image_holder의 Renderer에 VTK Actor를 연결하여 VTK 파이프라인을 구성 할 수 있습니다.
+* 모든 Block Class는 metaclass로 Block_meta를 사용
+* VTK를 활용한 Remote Rendering 지원을 위해서는 Vtk_image_holder를 상속
+* Vtk_image_holder의 Renderer에 VTK Actor를 연결하여 VTK 파이프라인을 구성
 
 ```python
 from cyhub import cy_vtk
@@ -105,9 +105,9 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 
 # How to run a Local-App
 ### app_cfg 설정
-* coord, mgr는 None으로 지정 합니다.
-* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로를 지정 합니다. ('/' 대신 '.'으로 디렉토리 구분)
-* app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정 합니다.
+* coord, mgr는 None으로 지정
+* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로를 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정
 
 ##### cyapp_cfg.py
 
@@ -126,7 +126,7 @@ app = 'HelloCyhub', [], {}
 ```
 
 ### App 실행
-* cyapp.py 파일을 실행 합니다.
+* cyapp.py 파일을 실행
 
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex1.png]]
 
@@ -138,10 +138,10 @@ Cloud 기반의 Application을 구성하기 위하여 2대의 Machine 환경이 
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator와 Application 모두 실행 가능)
 
 ### coord_cfg 설정
-* coordinator로 사용 되고 있는 현재 Machine의 IP와 사용 가능한 Port를 server_addr에 입력 합니다.  
-ex) server_addr = ('211.106.178.85', 8080)
-* run_mgr는 True로 설정하여 Coordinator에서 Manager를 생성 하도록 합니다.
-* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로 지정 합니다. ('/' 대신 '.'으로 디렉토리 구분)
+* coordinator로 사용 되고 있는 현재 Machine의 IP와 사용 가능한 Port를 ```server_addr```에 입력  
+ex) ```server_addr = ('211.106.178.85', 8080)```
+* ```run_mgr```는 True로 설정하여 Coordinator에서 Manager를 생성
+* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
 
 ##### cycoord_cfg.py
 ```python
@@ -158,10 +158,10 @@ cyres_path = '_cyres'
 ```
 
 ### app_cfg 설정
-* 위에서 설정한 coordinator machine의 접속 정보를 coord_addr에 입력합니다.  
-  ex) coord_addr = ('211.106.178.85', 8080)
-* cycode_prefix는 Tutorial 예제가 포함되어 있는 경로 지정 합니다. ('/' 대신 '.'으로 디렉토리 구분)
-* app은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정 합니다.
+* 위에서 설정한 coordinator machine의 접속 정보를 ```coord_addr```에 입력  
+  ex) ```coord_addr = ('211.106.178.85', 8080)```
+* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* ```app```은 실행 할 app_spec의 이름을 지정하고 전달할 arguments('[]')와 keywords('{}')를 지정
 
 #####cyapp_cfg.py
 ```python
