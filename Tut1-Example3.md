@@ -160,3 +160,14 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 ```python
 cycode_prefix = '_tutorials._tutorial1.example3'
 ```
+
+### App 실행
+* coordinator가 위치한 machine에서 cycoord.py 파일을 실행 합니다.
+* application이 위치한 machine에서 cyapp.py 파일을 실행 합니다.
+* Remote Rendering이 되고 있는 Block은 좌측 상단에 'R'이 표시 됩니다.
+
+##### [Application]
+
+##### [Application Log]
+
+##### [Coordinator]
