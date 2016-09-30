@@ -13,7 +13,8 @@ Example1~4는 Cyhub를 활용하여 App을 구성하고 구현하는데 사용 �
 * coord_config/mgr_config/app_config 설정에 따른 Local-App/Cloud-App 구성 방법
 
 ### [[Tut1 Example2]] : Signal/Slot
-* 'cyhub_slot' decorator 활용 방법
+* ```app_spec```을 통한 signal/slot 연결 방법
+* ```@cyhub_slot``` decorator 활용 방법
 
 ### [[Tut1 Example3]] : Signal/Slot with arguments
 * 'cyhub_slot' decorator 활용 방법
