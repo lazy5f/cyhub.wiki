@@ -48,10 +48,17 @@ def app_spec():
 
 # Block
 ### MainWindow.py (Main Block)
+###### Arguments를 가지는 Signal 생성
 * Cone Block(```cone_view```)의 ```on_change_color``` Slot과 연결 할 ```sig_change_color``` Signal 생성
 * Signal 생성은 Slot과 달리 ```@pyqtSignal``` decorator 사용
 * 단, Signal/Slot decorator의 arguments는 string 으로 사용  
-(json 방식으로 coordinator, manager와 통신하기 때문에 object를 전달 할 수 없음)
+(json 방식으로 coordinator, manager와 통신하기 때문에 object를 전달 할 수 없음)  
+ex) ```sig_change_color = pyqtSignal('int', 'int', 'int')```
+
+###### Etc
+* Cone 색상을 Red로 변경시킬 ```btn_change_color_red``` 버튼 생성
+* ```btn_change_color_red``` 버튼과 연결 할 ```on_change_color_red``` Slot 생성
+* ```on_change_color_red``` Slot에서 ```sig_change_color``` Signal emit 호출
 
 ```python
 from PyQt5 import QtWidgets
@@ -103,4 +110,39 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
         self.sig_change_color.emit(1, 0, 0)
         s = self.log.toPlainText() + 'Color is Changed to Red\n'
         self.log.setText(s)
+```
+
+### Cone.py (Block)
+###### Arguments를 가지는 Slot 생성
+* Slot 생성은 ```@cyhub_slot``` decorator 사용
+* 단, Signal/Slot decorator의 arguments는 string 으로 사용  
+(json 방식으로 coordinator, manager와 통신하기 때문에 object를 전달 할 수 없음)  
+ex) ```@cyhub_slot('int', 'int', 'int')```
+
+```python
+from cyhub import cy_vtk
+from cyhub.block import Block_meta, cyhub_slot
+from random import random
+
+
+class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
+    def __init__(self, *args, **kwds):
+        super().__init__(*args, **kwds)
+        self.cone = cy_vtk.actor_cone()
+        self.ren.AddActor(self.cone)
+
+    def change_color(self, r, g, b):
+        self.cone.GetProperty().SetColor(r, g, b)
+
+        # update render
+        self.view._RenderWindow.Render()
+
+    @cyhub_slot()
+    def on_change_color_random(self):
+        rgb = [random() for _ in range(3)]
+        self.change_color(*rgb)
+
+    @cyhub_slot('int', 'int', 'int')
+    def on_change_color(self, r, g, b):
+        self.change_color(r, g, b)
 ```
