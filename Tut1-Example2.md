@@ -128,7 +128,7 @@ app = 'HelloCyhub', [], {}
 ### App 실행
 * cyapp.py 파일을 실행
 
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex1.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex2_AppLocal.png]]
 
 
 # How to run a Cloud-App
