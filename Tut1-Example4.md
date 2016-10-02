@@ -22,8 +22,8 @@
 # Block
 ### Cone.py (Block)
 ###### Remote Call을 위한 Method 생성
-* remote call을 위한 method 생성을 위해 ```@cyhub_method``` decorator를 사용
-* Cone의 색상을 리턴하는 ```get_color``` method 생성
+* Remote call을 위한 method 생성을 위해 ```@cyhub_method``` decorator를 사용
+* Cone의 색상을 리턴하는 ```get_color()``` method 생성
 
 ```python
 from cyhub import cy_vtk
