@@ -142,11 +142,11 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator와 Application 모두 실행 가능)  
 
 
-이전 Example에서 작성한 cycoord_cfg.py, cymgr_cfg.py, cyapp_cfg.py 파일에서 ```cycode_prefix```의 값을 example4의 위치로 변경하면 됩니다.
+이전 Example에서 작성한 cycoord_cfg.py, cymgr_cfg.py, cyapp_cfg.py 파일에서 ```cycode_prefix```의 값을 example5의 위치로 변경하면 됩니다.
 
 ##### cycood_cfg.py/cyapp_cfg.py
 ```python
-cycode_prefix = '_tutorials._tutorial1.example4'
+cycode_prefix = '_tutorials._tutorial1.example5'
 ```
 
 ### App 실행
