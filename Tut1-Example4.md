@@ -62,9 +62,12 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 
 ### MainWindow.py (Main Block)
 ###### Remote Method Call
-* 기본적으로 Cyhub의 Stub/Proxy는 비동기 호출(asynchronous call)을 따름  
-즉, Cone Block(```cone_view```)의 ```get_color```는 비동기 호출 방식으로 사용
-* ```on_get_color``` Slot과 같이 Slot 내부에서 비동기 호출 시 async wrapper method로 둘러싸서 사용
+* 기본적으로 cyhub의 Stub/Proxy는 비동기 호출(Asynchronous call)을 따름  
+즉, Cone Block(```cone_view```)의 ```get_color()```는 비동기 호출
+* Synchronous method 내애서 Asynchronous method 호출 시, async wrapper method로 둘러싸서 사용  
+즉, Main Block(```main```)의 ```on_get_color()```와 같은 Slot은 Synchronous method이므로 async wrapper method 사용
+* Async method 최초 호출 시 ```create_task(coroutine)``` method를 사용하여 호출  
+(```create_task(coroutine)``` : coroutine object의 실행을 예약, Promise를 리턴)
 
 
 ```python
