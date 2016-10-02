@@ -2,7 +2,8 @@
 
 > _tutorials
 >> _tutorial1
->>> example1
+>>> example1  
+>>> example2
 >>>> apps
 >>>>> HelloCyhub.py
 
@@ -117,7 +118,7 @@ coord_addr = None
 mgr_addr = None
 conn_trace_message = True
 
-cycode_prefix = '_tutorials._tutorial1.example1'
+cycode_prefix = '_tutorials._tutorial1.example2'
 
 # Specify this for running manager.
 cyres_path = '_cyres'
@@ -153,7 +154,7 @@ conn_trace_message = True
 run_mgr = True
 
 # Specify these for running manager.
-cycode_prefix = '_tutorials._tutorial1.example1'
+cycode_prefix = '_tutorials._tutorial1.example2'
 cyres_path = '_cyres'
 ```
 
@@ -171,7 +172,7 @@ coord_addr = ('xxx.xxx.xxx.xxx', 8080)
 mgr_addr = None
 conn_trace_message = True
 
-cycode_prefix = '_tutorials._tutorial1.example1'
+cycode_prefix = '_tutorials._tutorial1.example2'
 
 # Specify this for running manager.
 cyres_path = '_cyres'
