@@ -17,10 +17,9 @@ Example1~4는 Cyhub를 활용하여 App을 구성하고 구현하는데 사용 �
 * ```@cyhub_slot``` decorator 활용한 slot 생성 방법
 
 ### [[Tut1 Example3]] : Signal/Slot with arguments
-* 'cyhub_slot' decorator 활용 방법
+* arguments를 가지는 signal/slot 생성 방법
 
 ### [[Tut1 Example4]] : Method Call (Async Call)
-* 'cyhub_method' decorator 활용 방법
-* Async Method Call
-
+* Remote Call을 위한 method 생성
+* Remote Method Call 방법 (Async Call)
 
