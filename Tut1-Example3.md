@@ -142,10 +142,10 @@ cycode_prefix = '_tutorials._tutorial1.example2'
 * Remote Rendering이 되고 있는 Block은 좌측 상단에 'R'이 표시 됩니다.
 
 ##### [Application]
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex2_AppCloud.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex3_AppCloud.png]]
 
 ##### [Application Log]
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex2_AppCloudLog.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex3_AppCloudLog.png]]
 
 ##### [Coordinator]
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex2_Coord.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex3_Coord.png]]
