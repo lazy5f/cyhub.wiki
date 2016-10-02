@@ -188,4 +188,4 @@ app = 'HelloCyhub', [], {}
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex2_Coord.png]]
 
 ##### [Application]
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex2_Cloud.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex2_AppCloud.png]]
