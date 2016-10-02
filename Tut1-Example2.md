@@ -185,7 +185,7 @@ app = 'HelloCyhub', [], {}
 * Remote Rendering이 되고 있는 Block은 좌측 상단에 'R'이 표시 됩니다.
 
 ##### [Coordinator]
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex1_Coord.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex2_Coord.png]]
 
 ##### [Application]
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex1_Cloud.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex2_Cloud.png]]
