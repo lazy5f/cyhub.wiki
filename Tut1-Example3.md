@@ -2,8 +2,8 @@
 
 > _tutorials
 >> _tutorial1
->>> example1  
->>> example2
+>>> ...  
+>>> example3
 >>>> apps
 >>>>> HelloCyhub.py
 
@@ -129,11 +129,11 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 따라서, 2대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator와 Application 모두 실행 가능)  
 
-이전 Example에서 작성한 cycoord_cfg.py, cymgr_cfg.py, cyapp_cfg.py  파일에서 ```cycode_prefix```의 값을 example2의 위치로 변경하면 됩니다.
+이전 Example에서 작성한 cycoord_cfg.py, cymgr_cfg.py, cyapp_cfg.py  파일에서 ```cycode_prefix```의 값을 example3의 위치로 변경하면 됩니다.
 
 ##### cycoord_cfg.py / cyapp_cfg.py
 ```python
-cycode_prefix = '_tutorials._tutorial1.example2'
+cycode_prefix = '_tutorials._tutorial1.example3'
 ```
 
 ### App 실행
