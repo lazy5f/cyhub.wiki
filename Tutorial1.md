@@ -1,6 +1,6 @@
 
 ### Tutorial1 Demo Image
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorial1.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tutorial1.png]]
 
 ===
 
