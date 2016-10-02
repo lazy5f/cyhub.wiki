@@ -6,7 +6,7 @@
 
 Example1~5는 Cyhub를 활용하여 App을 구성하고 구현하는데 사용 될 기반 지식을 순차적으로 학습 할 수 있도록 소개하고 있습니다.
 
-### [[Tut1 Example1]] : Basic without Cyhub
+### [[Tut1 Example1]] : Application without Cyhub
 * Python, PyQt 만을 이용한 예제
 
 ### [[Tut1 Example2]] : Basic with Cyhub
