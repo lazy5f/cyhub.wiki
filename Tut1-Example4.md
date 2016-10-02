@@ -22,8 +22,9 @@
 # Block
 ### Cone.py (Block)
 ###### Remote Call을 위한 Method 생성
-* Remote call을 위한 method 생성을 위해 ```@cyhub_method``` decorator를 사용
 * Cone의 색상을 리턴하는 ```get_color()``` method 생성
+* ```get_color()``` method에 ```@cyhub_method``` decorator를 사용  
+(```@cyhub_method``` decorator는 method를 Remote Call 가능하도록 List에 추가)
 
 ```python
 from cyhub import cy_vtk
@@ -133,3 +134,31 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 
         create_task(_do())
 ```
+
+# How to run an App
+이전의 Example과 마찬가지로 Cloud 기반의 Application을 구성하기 위하여 2대의 Machine 환경이 필요합니다.
+하나의 Machine에서는 Coordinator를 실행할 것이며, 다른 하나의 Machine에서는 Application을 실행 할 것입니다.
+따라서, 2대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.  
+(하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator와 Application 모두 실행 가능)  
+
+
+이전 Example에서 작성한 cycoord_cfg.py, cymgr_cfg.py, cyapp_cfg.py 파일에서 ```cycode_prefix```의 값을 example4의 위치로 변경하면 됩니다.
+
+##### cycood_cfg.py/cyapp_cfg.py
+```python
+cycode_prefix = '_tutorials._tutorial1.example4'
+```
+
+### App 실행
+* coordinator가 위치한 machine에서 cycoord.py 파일을 실행 합니다.
+* application이 위치한 machine에서 cyapp.py 파일을 실행 합니다.
+* Remote Rendering이 되고 있는 Block은 좌측 상단에 'R'이 표시 됩니다.
+
+##### [Application]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex4_AppCloud.png]]
+
+##### [Application Log]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex4_AppCloudLog.png]]
+
+##### [Coordinator]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tut1_Ex4_Coord.png]]
