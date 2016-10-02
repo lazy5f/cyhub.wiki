@@ -21,6 +21,7 @@ from PyQt5 import QtWidgets
 from PyQt5.QtCore import pyqtSignal, pyqtSlot
 import _qapp
 
+# import module for Cone
 from _tutorials._tutorial1.example1 import Cone
 
 
