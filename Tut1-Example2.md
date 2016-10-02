@@ -48,9 +48,12 @@ def app_spec():
 
 # Block
 ### MainWindow.py (Main Block)
-* Cone 색상을 변경 할 ```btn_change_color_random``` 버튼 생성
-* 버튼과 연결할 ```on_change_color_random``` Slot 생성
+###### Slot 생성
+* 버튼과 연결할 ```on_change_color_random()``` Slot 생성
 * cyhub에서 Slot 생성은 ```@cyhub_slot()``` decorator를 사용
+
+###### Layout
+* Cone 색상을 변경 할 ```btn_change_color_random``` 버튼 생성
 * Slot에서 발생하는 Log Message를 출력 할 TextEdit 생성
 
 ```python
@@ -92,8 +95,8 @@ class MainWindow(QtWidgets.QMainWindow, metaclass=Block_meta):
 ```
 
 ### Cone.py (Block)
-* ```change_color``` method 생성 : 색상을 입력받아 Cone 색상을 변경
-* ```on_change_color_random``` Slot 생성 : random으로 색상 생성하여 ```change_color``` 호출
+* ```change_color(r,g,b)``` method 생성 : 색상을 입력받아 Cone 색상을 변경
+* ```on_change_color_random()``` Slot 생성 : random으로 색상 생성하여 ```change_color(r,g,b)``` 호출
 * cyhub에서 Slot 생성은 ```@cyhub_slot()``` decorator를 사용
 
 ```python
