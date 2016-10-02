@@ -49,7 +49,7 @@ def app_spec():
 # Block
 ### MainWindow.py (Main Block)
 ###### Arguments를 가지는 Signal 생성
-* Cone Block(```cone_view```)의 ```on_change_color(..,..,..)``` Slot과 연결 할 ```sig_change_color(..,..,..)``` Signal 생성
+* Cone Block(```cone_view```)의 ```on_change_color(r,g,b)``` Slot과 연결 할 ```sig_change_color``` Signal 생성
 * Signal 생성은 Slot과 달리 ```@pyqtSignal``` decorator 사용
 * 단, Signal/Slot decorator의 arguments는 string 으로 사용  
 (json 방식으로 coordinator, manager와 통신하기 때문에 object를 전달 할 수 없음)  
@@ -58,7 +58,7 @@ ex) ```sig_change_color = pyqtSignal('int', 'int', 'int')```
 ###### Etc
 * Cone 색상을 Red로 변경시킬 ```btn_change_color_red``` 버튼 생성
 * ```btn_change_color_red``` 버튼과 연결 할 ```on_change_color_red()``` Slot 생성
-* ```on_change_color_red()``` Slot에서 ```sig_change_color(1,0,0)``` Signal emit 호출
+* ```on_change_color_red()``` Slot에서 ```sig_change_color``` Signal emit 호출
 
 ```python
 from PyQt5 import QtWidgets
