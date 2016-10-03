@@ -20,23 +20,23 @@ cyhub를 활용한 example을 다루기 전에 일반적인 Python, pyQt를 활�
 #### MainWindow.py
 
 ###### # Layout & Widgets
->* Application을 구성 할 Widget과 Layout 구성 : Change Color(Random) 버튼, Change Color(Red) 버튼, Get Color 버튼, Log 텍스트박스
+* Application을 구성 할 Widget과 Layout 구성 : Change Color(Random) 버튼, Change Color(Red) 버튼, Get Color 버튼, Log 텍스트박스
 * Cone 생성 : ```import ... Cone.py```, ```self.view = Cone()```
 
 ###### # Change Color(Random) 버튼
->* Change Color(Random) 버튼과 Slot 연결 :  ```self.on_change_color_random()```, ```self.view.on_change_color_random()```
+* Change Color(Random) 버튼과 Slot 연결 :  ```self.on_change_color_random()```, ```self.view.on_change_color_random()```
 * ```self.on_change_color_random()``` : self.log 텍스트박스에 Log 출력
 * ```self.view.on_change_color_random()``` : Cone 모듈의 색상을 랜덤하게 변경하는 method (Cone.py 참조)
 
 ###### # Change Color(Red) 버튼
->* ```sig_change_color``` Signal 생성 : pyqtSignal('int', 'int', 'int') Format
+* ```sig_change_color``` Signal 생성 : pyqtSignal('int', 'int', 'int') Format
 * ```sig_change_color```에 Slot 연결 : ```self.view.on_change_color(r, g, b)```
 * ```self.view.on_change_color(r, g, b)``` : Cone 모듈의 색상을 지정하여 변경하는 method (Cone.py 참조)
 * Change Color(Red) 버튼과 Slot 연결 : ```self.on_change_color_red()```
 * ```self.on_change_color_red()``` : ```self.sig_change_color.emit(1,0,0)``` 호출, ```self.log``` 텍스트박스에 Log 출력
 
 ###### # Get Color 버튼
->* Get Color 버튼과 Slot 연결 : ```self.on_get_color()```
+* Get Color 버튼과 Slot 연결 : ```self.on_get_color()```
 * ```self.on_get_color()``` : ```self.view.get_color()``` 호출하여 리턴받은 값을 ```self.log``` 텍스트박스에 출력
 * ```self.view.get_color()``` : Cone 모듈의 색상 정보 리턴 (Cone.py 참조)
 
@@ -112,6 +112,28 @@ _qapp.exec_()
 ```
 
 #### Cone.py
+
+###### # Cone
+* 이번 챕터에서는 불필요한 설명을 줄이기 위해 VTK의 Pipeline과 Renderer 파트는 미리 구현된 cyhub.cy_vtk 활용
+* Widget Class는 VTK Render를 위해 ```QVTKRenderWindowInteractor```를 활용하고 있는 Vtk_image_holder 상속
+* vtk actor는 cy_vtk에 샘플로 구현되어 있는 ```actor_cone()``` 활용하여 생성
+* 생성된 vtk actor는 Vtk_image_holder의 ren(렌더)에 추가
+
+###### # change_color(r, g, b)
+* ```self.cone``` actor의 색상을 입력받은 (r,g,b)으로 변경
+
+###### # on_change_color_random()
+* ```pyqtSlot()``` decorator 사용
+* Random 값으로 r, g, b 값 생성하여 change_color(r, g, b) 호출
+
+###### # on_change_color(r, g, b)
+* ```pyqtSlot('int', 'int', 'int')``` decorator 사용
+* 입력받은 r, g, b 값으로 change_color(r, g, b) 호출
+
+###### # get_color()
+* ```self.cone```의 색상 정보를 리턴
+
+
 ```python
 from cyhub import cy_vtk
 from PyQt5.QtCore import pyqtSlot
@@ -146,3 +168,10 @@ class Cone(cy_vtk.Vtk_image_holder):
 
         return (r, g, b)
 ```
+
+# Run App
+MainWindow.py 실행
+
+##### [Application]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial1/Tut1_Ex1_App_without_cyhub.png]]
+
