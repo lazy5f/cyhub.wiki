@@ -20,7 +20,7 @@ cyhub를 활용한 example을 다루기 전에 일반적인 Python, pyQt를 활�
 #### MainWindow.py
 
 ###### # Layout & Widgets
->* Application을 구성 할 Widget과 Layout 구성 : Change Color(Random), Change Color(Red), Get Color, Log
+>* Application을 구성 할 Widget과 Layout 구성 : Change Color(Random) 버튼, Change Color(Red) 버튼, Get Color 버튼, Log 텍스트박스
 * Cone 생성 : ```self.view = Cone()```
 
 ###### # Change Color(Random) 버튼
