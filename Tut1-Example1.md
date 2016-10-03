@@ -13,16 +13,41 @@ cyhub를 활용한 example을 다루기 전에 일반적인 Python, pyQt를 활�
 
 
 # Implementation
-불필요한 설명을 줄이기 위해 pyQt 일부 기능과 vtk의 기능은 cyhub의 _qapp와 cy_vtk를 사용 합니다.
+* 본 예제에서는 불필요한 설명을 줄이기 위해 pyQt와 VTK의 일부 기능은 cyhub의 _qapp와 cy_vtk를 사용
+* 버튼과 Signal/Slot을 통해 같은or다른 모듈에 arguments를 전달하여 emit 하는 일반적인 활용
+* 다른 모듈의 method를 호출하는 일반적인 활용
 
 #### MainWindow.py
+
+###### # Layout & Widgets
+>* Application을 구성 할 Widget과 Layout 구성 : Change Color(Random), Change Color(Red), Get Color, Log
+* Cone 생성 : ```self.view = Cone()```
+
+###### # Change Color(Random) 버튼
+>* Change Color(Random) 버튼과 Slot 연결 :  ```self.on_change_color_random()```, ```self.view.on_change_color_random()```
+* ```self.on_change_color_random()``` : self.log 텍스트박스에 Log 출력
+* ```self.view.on_change_color_random()``` : Cone 모듈의 색상을 랜덤하게 변경하는 method (Cone.py 참조)
+
+###### # Change Color(Red) 버튼
+>* ```sig_change_color``` Signal 생성 : pyqtSignal('int', 'int', 'int') Format
+* ```sig_change_color```에 Slot 연결 : ```self.view.on_change_color(r, g, b)```
+* ```self.view.on_change_color(r, g, b)``` : Cone 모듈의 색상을 지정하여 변경하는 method (Cone.py 참조)
+* Change Color(Red) 버튼과 Slot 연결 : ```self.on_change_color_red()```
+* ```self.on_change_color_red()``` : ```self.sig_change_color.emit(1,0,0)``` 호출, ```self.log``` 텍스트박스에 Log 출력
+
+###### # Get Color 버튼
+>* Get Color 버튼과 Slot 연결 : ```self.on_get_color()```
+* ```self.on_get_color()``` : ```self.view.get_color()``` 호출하여 리턴받은 값을 ```self.log``` 텍스트박스에 출력
+* ```self.view.get_color()``` : Cone 모듈의 색상 정보 리턴 (Cone.py 참조)
+
+
 ```python
 from PyQt5 import QtWidgets
 from PyQt5.QtCore import pyqtSignal, pyqtSlot
 import _qapp
 
 # import module for Cone
-from _tutorials._tutorial1.example1 import Cone
+from _tutorials._tutorial1.example1.Cone import Cone
 
 
 class MainWindow(QtWidgets.QMainWindow):
@@ -34,7 +59,7 @@ class MainWindow(QtWidgets.QMainWindow):
         super().__init__(*args, **kwds)
 
         # Create Cone
-        self.view = Cone.Cone()
+        self.view = Cone()
 
         # Create widgets
         self.log = QtWidgets.QTextEdit()
