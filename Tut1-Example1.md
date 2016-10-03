@@ -13,7 +13,7 @@ cyhub를 활용한 example을 다루기 전에 일반적인 Python, pyQt를 활�
 
 
 # Implementation
-* 본 예제에서는 불필요한 설명을 줄이기 위해 pyQt와 VTK의 일부를 cyhub의 _qapp와 cy_vtk를 사용
+* 본 예제에서는 불필요한 설명을 줄이기 위해 pyQt와 VTK의 일부를 cyhub의 _qapp와 cy_vtk 사용
 * 버튼과 Signal/Slot을 통해 같은or다른 모듈에 arguments를 전달하여 emit 하는 일반적인 활용
 * 다른 모듈의 method를 호출하는 일반적인 활용
 
