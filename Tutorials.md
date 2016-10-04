@@ -1,6 +1,6 @@
 
 ## [[Tutorial1]] - Hello Cyhub
 
-## [[Tutorial2]] - Call
+## [[Tutorial2]] - Advanced Call
 
 ## [[Tutorial3]] - ...
