@@ -153,3 +153,36 @@ class P3(QtCore.QObject, metaclass=Block_meta):
         print('This is earth via sig_of_main : ', i)
         self.sig_of_earth.emit('Hello there... From earth')
 ```
+
+
+# How to run a Cloud-App
+본 예제를 가장 잘 이해 하기 위해서는 4대의 Machine 환경이 필요합니다. 각각의 Machine에서 Coordinator, Manager1, Manager2, Application을 실행 할 것입니다. 따라서, 4대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다. (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator, Manager1, Manager2, Application 모두 실행 가능)
+
+이전 Example에서 작성한 cycoord_cfg.py, cymgr_cfg.py, cyapp_cfg.py 파일에서 cycode_prefix의 값을 example1의 위치로 변경하면 됩니다.
+
+##### cycoord_cfg.py / cymgr_cfg.py / cyapp_cfg.py
+```python
+cycode_prefix = '_tutorials._tutorial2.example1'
+```
+
+### App 실행
+* Coordinator가 위치한 machine에서 cycoord.py 파일을 실행 합니다.
+* Manager1이 위치한 machine에서 cymgr.py 파일을 실행합니다.
+* Manager2이 위치한 machine에서 cymgr.py 파일을 실행합니다.
+* Application이 위치한 machine에서 cyapp.py 파일을 실행 합니다.
+
+
+##### [Application]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial2/Tut2_Ex1_App.png]]
+
+##### [Application Console]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial2/Tut2_Ex1_AppConsole.png]]
+
+##### [Coordinator]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial2/Tut2_Ex1_Coord.png]]
+
+##### [Manager1]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial2/Tut2_Ex1_Mgr1.png]]
+
+##### [Manager2]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial2/Tut2_Ex1_Mgr2.png]]
