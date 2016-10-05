@@ -59,3 +59,11 @@ def myFunc1(x, y):
 if __name__ == '__main__':
     myFunc1(3, 4).then(lambda r: print('Result :', r))
 ```
+
+Output : 
+```
+This is Function1
+This is Function2
+This is Function3
+Result : 117
+```
