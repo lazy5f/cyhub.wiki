@@ -135,8 +135,8 @@ class Volume_app_0_1(QtWidgets.QMainWindow, metaclass=Block_meta):
 
 ### Reader_0_1.py
 * SimpleITK의 Image Reader를 활용한 Dicom Load
-* load한 데이터를 vtk image로 변환
-* dicom 데이터의 volume range, spacing, origin 정보 반환
+* Load한 데이터를 vtk image로 변환
+* Dicom 데이터의 volume range, spacing, origin 정보 반환
 
 ```python
 from PyQt5 import QtCore
@@ -232,9 +232,9 @@ class Reader_0_1(QtCore.QObject, metaclass=Block_meta):
 ```
 
 ### Volume_0_1.py
-* Reader로 읽어들인 dicom을 Volume Rendering 결과로 window 출력
+* Reader로 읽어들인 Dicom을 Volume Rendering 결과로 window 출력
 * Volume Pipeline 구현 (Introduction의 그림 참조)
-* ```async def ready(self)``` ***method*** : Reader에서 다이콤 load가 완료 되면 파이프라인을 연결 해야 하므로 Async Call로 분리하여 처리
+* ```async def ready(self)``` ***method*** : Reader에서 다이콤 Load가 완료된 이후 파이프라인 연결 되어야 하므로 Async Call로 분리하여 처리
 * ```set_transfer_preset``` ***cyhub_method*** : main에서 호출 받아 Transfer Function Preset을 적용 할 cyhub_method
 
 ```python
@@ -385,11 +385,11 @@ class Volume_0_1(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator, Manager, Application 모두 실행 가능)  
 
 ### coord_cfg 설정
-* coordinator로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 ```server_addr```에 입력  
+* ```server_addr``` : Coordinator로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 에 입력  
 ex) ```server_addr = ('211.106.178.85', 8080)```
-* ```run_mgr```는 True로 설정하여 Coordinator에서 Manager를 생성
-* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* coordinator에서 dicom을 load할 경우, 사용 될 dicom data가 위치한 위치를 ```cyres_path```에 입력
+* ```run_mgr``` : True로 설정하여 Coordinator에서 Manager를 생성
+* ```cycode_prefix``` : Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* ```cyres_path``` : Coordinator에서 Dicom을 Load할 경우, 사용 될 Dicom Data가 위치한 위치를 에 입력
 
 ##### cycoord_cfg.py
 ```python
@@ -406,12 +406,12 @@ cyres_path = '_cyres'
 ```
 
 ### mgr_cfg 설정
-* manager로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 ```server_addr```에 입력  
+* ```server_addr``` : Manager로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 에 입력  
 ex) ```server_addr = ('211.106.178.85', 8090)```
-* manager로 사용 되고 있는 Machine에서 Coordinator 접속 정보를 ```coord_addr```에 입력  
+* ```coord_addr``` : Manager로 사용 되고 있는 Machine에서 Coordinator 접속 정보를 에 입력  
 ex) ```coord_addr = ('211.106.178.85', 8080)```
-* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* manager에서 dicom을 load할 경우, 사용 될 dicom data가 위치한 위치를 ```cyres_path```에 입력
+* ```cycode_prefix``` : Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* ```cyres_path``` : Manager에서 Dicom을 Load할 경우, 사용 될 Dicom Data가 위치한 위치를 에 입력
 
 ##### cymgr_cfg.py
 ```python
@@ -427,10 +427,10 @@ cyres_path = '_cyres'
 ```
 
 ### app_cfg 설정
-* coodinator로 사용 되고 있는 Machine의 접속정보를 ```coord_addr```에 입력
-* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* application 에서 dicom을 load할 경우, 사용 될 dicom data가 위치한 위치를 ```cyres_path```에 입력
-* 실행 할 app 이름과 args, kwds 입력  
+* ```coord_addr``` : Coodinator로 사용 되고 있는 Machine의 접속정보를 에 입력
+* ```cycode_prefix``` : Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* ```cyres_path``` : Application 에서 Dicom을 Load할 경우, 사용 될 Dicom Data가 위치한 위치를 에 입력
+* ```app``` : 실행 할 app 이름과 args, kwds 입력  
  - args에 data 위치 입력
 
 ```python
