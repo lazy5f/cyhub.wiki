@@ -384,4 +384,68 @@ class Volume_0_1(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 따라서, 3대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator, Manager, Application 모두 실행 가능)  
 
+### coord_cfg 설정
+* coordinator로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 ```server_addr```에 입력  
+ex) ```server_addr = ('211.106.178.85', 8080)```
+* ```run_mgr```는 True로 설정하여 Coordinator에서 Manager를 생성
+* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* coordinator에서 dicom을 load할 경우, 사용 될 dicom data가 위치한 위치를 ```cyres_path```에 입력
+
+##### cycoord_cfg.py
+```python
+# cycoord configure
+
+server_addr = ('xxx.xxx.xxx.xxx', 8080)
+conn_trace_message = True
+
+run_mgr = True
+
+# Specify these for running manager.
+cycode_prefix = '_tutorials._tutorial3.example1_1'
+cyres_path = '_cyres'
+```
+
+### mgr_cfg 설정
+* manager로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 ```server_addr```에 입력  
+ex) ```server_addr = ('211.106.178.85', 8090)```
+* manager로 사용 되고 있는 Machine에서 Coordinator 접속 정보를 ```coord_addr```에 입력  
+ex) ```coord_addr = ('211.106.178.85', 8080)```
+* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* manager에서 dicom을 load할 경우, 사용 될 dicom data가 위치한 위치를 ```cyres_path```에 입력
+
+##### cymgr_cfg.py
+```python
+# cymgr configure
+
+server_addr = ('xxx.xxx.xxx.xxx', 8090)
+conn_trace_message = True
+
+coord_addr = ('xxx.xxx.xxx.xxx', 8080)
+
+cycode_prefix = '_tutorials._tutorial3.example1_1'
+cyres_path = '_cyres'
+```
+
+### app_cfg 설정
+* coodinator로 사용 되고 있는 Machine의 접속정보를 ```coord_addr```에 입력
+* ```cycode_prefix```는 Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
+* application 에서 dicom을 load할 경우, 사용 될 dicom data가 위치한 위치를 ```cyres_path```에 입력
+* 실행 할 app 이름과 args, kwds 입력  
+ - args에 data 위치 입력
+
+```python
+# cyapp configure
+
+coord_addr = ('xxx.xxx.xxx.xxx', 8080)
+mgr_addr = None
+conn_trace_message = True
+
+cycode_prefix = '_tutorials._tutorial3.example1_1'
+
+# Specify this for running manager.
+cyres_path = '_cyres'
+
+app = 'VolumeViewer', ['cyres:dicom1'], {}
+```
+
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1.png]]
