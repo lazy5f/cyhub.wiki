@@ -129,7 +129,7 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 따라서, 3대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator, Manager, Application 모두 실행 가능)  
 
-##### cycoord_cfg.py / cymgr_cfg.py / cyapp_cfg.py
+##### cycoord_cfg.py / cyapp_cfg.py
 ```python
 cycode_prefix = '_tutorials._tutorial1.example3'
 ```
