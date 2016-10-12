@@ -75,3 +75,59 @@ def app_spec(dcm):
 
     return t, B, C, D, R, S
 ```
+
+# Block Implementation
+### Volume_app_0_1.py (Main Block)
+* 기본적인 MainBlock의 특성은 앞선 예제와 같으므로 생략 (이전 Example 참고)
+* Layout, Widget 구성  
+ - ```self.volume``` (Volume Block의 widget) 추가 : ```as_widget()``` 사용
+ - ```self.cb_transfer_function``` (Transfer Function Preset을 활용할 ComboBox) 추가
+ - ```self.cb_transfer_function```의 ```activated``` signal과 ```on_changed_transfer_combo``` slot 연결
+* ```on_changed_transfer_combo``` 슬롯  
+ - ComboBox 클릭 시 발생하는 signal과 연결하기 위해 ```@cyhub_slot('QString')``` decorator 사용
+ - 외부의 다른 Block에 존재하는 signal과 연결하기 위해 ```@cyhub_slot('PyQt_PyObject')``` decorator 사용
+ - ```self.volume``` (Volume Block의 widget)의 ```set_transfer_preset``` method를 호출하기 위해 Async Call 방식 사용 (Async Call의 자세한 설명은 [[Tut2 Example2]] 참고)
+
+```python
+from PyQt5 import QtWidgets
+from cyhub.block import Block_meta, cyhub_slot
+
+from _qapp import create_task
+
+
+class Volume_app_0_1(QtWidgets.QMainWindow, metaclass=Block_meta):
+    def __init__(self, *args, **kwds):
+        super().__init__(*args, **kwds)
+
+    def initialize(self):
+
+        # Organize layout.
+        main_widget = QtWidgets.QWidget()
+        layout_volume = QtWidgets.QVBoxLayout()
+
+        # create components(widgets)
+        self.cb_transfer_function = QtWidgets.QComboBox()
+        self.cb_transfer_function.addItems(['MIP', 'CompositeRamp', 'CompositeShadeRamp', 'CT_Skin', 'CT_Bone'])
+        self.cb_transfer_function.activated[str].connect(self.on_changed_transfer_combo)
+
+        # add widgets
+        layout_volume.addWidget(self.volume.as_widget())
+        layout_volume.addWidget(self.cb_transfer_function)
+
+        main_widget.setLayout(layout_volume)
+        self.setCentralWidget(main_widget)
+
+        # set margins
+        layout_volume.setContentsMargins(0, 0, 0, 0)
+        layout_volume.setSpacing(0)
+
+        # Show.
+        self.show()
+
+    @cyhub_slot('QString')
+    @cyhub_slot('PyQt_PyObject')
+    def on_changed_transfer_combo(self, _str):
+        async def _do():
+            await self.volume.set_transfer_preset(_str)
+        create_task(_do())
+```
