@@ -25,7 +25,7 @@
 Reader, Volume Block을 구현 할 것이며, 이를 활용하는 Main Block을 구현 하는 과정을 다룰 것입니다.
 
 ### Pipeline
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1_1_Pipeline.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1_1_Pipeline2.png]]
 
 
 # Implementation
@@ -130,4 +130,102 @@ class Volume_app_0_1(QtWidgets.QMainWindow, metaclass=Block_meta):
         async def _do():
             await self.volume.set_transfer_preset(_str)
         create_task(_do())
+```
+
+### Reader_0_1.py
+* SimpleITK의 Image Reader를 활용한 Dicom Load
+* load한 데이터를 vtk image로 변환
+* dicom 데이터의 volume range, spacing, origin 정보 반환
+
+```python
+from PyQt5 import QtCore
+
+from cyhub.block import Block_meta, cyhub_method
+
+import vtk
+import SimpleITK
+
+
+class Reader_0_1(QtCore.QObject, metaclass=Block_meta):
+
+    def __init__(self, *args, **kwds):
+        super().__init__(*args, **kwds)
+        self.vtk_image = None
+
+    def initialize(self, dcm):
+        img = self.read(dcm)
+        self.vtk_image = self.convert_to_vtkimage(img)
+
+    @cyhub_method
+    def get_vtkimage(self):
+        return self.vtk_image
+
+    def read(self, str_path):
+        # Read by ITK
+        if str_path:
+            if r'.vtk' not in str_path:
+                reader = SimpleITK.ImageSeriesReader()
+                str_path = reader.GetGDCMSeriesFileNames(str_path)
+                reader.SetFileNames(str_path)
+
+            if len(str_path) == 0:
+                return None
+
+            img = SimpleITK.ReadImage(str_path)
+
+            return img
+
+    def convert_to_vtkimage(self, sitk_img=None):
+        if sitk_img is None:
+            return None
+
+        data = SimpleITK.GetArrayFromImage(sitk_img)
+
+        img_spacing = sitk_img.GetSpacing()
+        img_cen = sitk_img.GetOrigin()
+
+        img_data = data.astype('int16')
+        img_string = img_data.tostring()
+        dim = data.shape
+
+        importer = vtk.vtkImageImport()
+        importer.CopyImportVoidPointer(img_string, len(img_string))
+        importer.SetNumberOfScalarComponents(1)
+
+        extent = importer.GetDataExtent()
+        importer.SetDataExtent(extent[0], extent[0] + dim[2] - 1,
+                               extent[2], extent[2] + dim[1] - 1,
+                               extent[4], extent[4] + dim[0] - 1)
+        importer.SetWholeExtent(extent[0], extent[0] + dim[2] - 1,
+                                extent[2], extent[2] + dim[1] - 1,
+                                extent[4], extent[4] + dim[0] - 1)
+
+        importer.SetDataSpacing(img_spacing[0], img_spacing[1], img_spacing[2])
+        importer.SetDataOrigin(img_cen)
+
+        # have to call 'Update'!!!
+        importer.Update()
+
+        return importer
+
+    @cyhub_method
+    def get_range_of_volume(self):
+        """
+        :return: xMin, xMax, yMin, yMax, zMin, zMax
+        """
+        return self.vtk_image.GetExecutive().GetWholeExtent(self.vtk_image.GetOutputInformation(0))
+
+    @cyhub_method
+    def get_spacing_of_volume(self):
+        """
+        :return: xSpacing, ySpacing, zSpacing
+        """
+        return self.vtk_image.GetOutput().GetSpacing()
+
+    @cyhub_method
+    def get_origin_of_volume(self):
+        """
+        :return: OriginX, OriginY, OriginZ
+        """
+        return self.vtk_image.GetOutput().GetOrigin()
 ```
