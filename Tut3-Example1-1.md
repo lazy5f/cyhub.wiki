@@ -448,4 +448,11 @@ cyres_path = '_cyres'
 app = 'VolumeViewer', ['cyres:dicom1'], {}
 ```
 
+### App 실행
+* Coordinator가 위치한 machine에서 cycoord.py 파일을 실행 합니다.
+* Manager가 위치한 machine에서 cycoord.py 파일을 실행 합니다.
+* Application이 위치한 machine에서 cyapp.py 파일을 실행 합니다.
+* Remote Rendering이 되고 있는 Block은 좌측 상단에 'R'이 표시 됩니다.
+
+##### [Application]
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1.png]]
