@@ -3,4 +3,4 @@
 
 ## [[Tutorial2]] - Advanced Call
 
-## [[Tutorial3]] - MPR Viewer
+## [[Tutorial3]] - Multiplanar Reconstruction (MPR) Viewer
