@@ -4,7 +4,7 @@
 
 ===
 
-본 Tutorial은 Cyhub와 VTK를 활용하여 MPR Viewer를 구성하고 구현하는데 과정을 순차적으로 학습 할 수 있도록 소개하고 있습니다.
+본 Tutorial은 Cyhub와 VTK를 활용하여 MPR Viewer를 구성하고 구현하는 과정을 순차적으로 학습 할 수 있도록 소개하고 있습니다.
 
 ===
 
