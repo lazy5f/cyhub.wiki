@@ -82,11 +82,11 @@ def app_spec(dcm):
 * Layout, Widget 구성  
  - ```self.volume``` (Volume Block의 widget) 추가 : ```as_widget()``` 사용
  - ```self.cb_transfer_function``` (Transfer Function Preset을 활용할 ComboBox) 추가
- - ```self.cb_transfer_function```의 ```activated``` signal과 ```on_changed_transfer_combo``` slot 연결
-* ```on_changed_transfer_combo``` 슬롯  
- - ComboBox 클릭 시 발생하는 signal과 연결하기 위해 ```@cyhub_slot('QString')``` decorator 사용
- - 외부의 다른 Block에 존재하는 signal과 연결하기 위해 ```@cyhub_slot('PyQt_PyObject')``` decorator 사용
- - ```self.volume``` (Volume Block의 widget)의 ```set_transfer_preset``` method를 호출하기 위해 Async Call 방식 사용 (Async Call의 자세한 설명은 [[Tut2 Example2]] 참고)
+ - ```self.cb_transfer_function```의 ```activated``` ***signal***과 ```on_changed_transfer_combo``` ***slot*** 연결
+* ```on_changed_transfer_combo``` ***SLot***  
+ - ComboBox 클릭 시 발생하는 signal과 연결하기 위해 ```@cyhub_slot('QString')``` ***decorator*** 사용
+ - 외부의 다른 Block에 존재하는 signal과 연결하기 위해 ```@cyhub_slot('PyQt_PyObject')``` ***decorator*** 사용
+ - ```self.volume``` (Volume Block의 widget)의 ```set_transfer_preset``` ***method***를 호출하기 위해 Async Call 방식 사용 (Async Call의 자세한 설명은 [[Tut2 Example2]] 참고)
 
 ```python
 from PyQt5 import QtWidgets
@@ -232,6 +232,9 @@ class Reader_0_1(QtCore.QObject, metaclass=Block_meta):
 
 ### Volume_0_1.py
 * Reader로 읽어들인 dicom을 Volume Rendering 결과로 window 출력
+* Volume Pipeline 구현 (Introduction의 그림 참조)
+* ```async def ready(self)``` ***method*** : Reader에서 다이콤 load가 완료 되면 파이프라인을 연결 해야 하므로 Async Call로 분리하여 처리
+* ```set_transfer_preset``` ***cyhub_method*** : main에서 호출 받아 Transfer Function Preset을 적용 할 cyhub_method
 
 ```python
 from cyhub.block import Block_meta, cyhub_method
