@@ -131,7 +131,7 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 
 ##### cycoord_cfg.py / cymgr_cfg.py / cyapp_cfg.py
 ```python
-cycode_prefix = '_tutorials._tutorial3.example1_1'
+cycode_prefix = '_tutorials._tutorial1.example3'
 ```
 
 ### App 실행
