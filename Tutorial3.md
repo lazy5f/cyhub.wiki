@@ -8,7 +8,7 @@
 
 ===
 
-### [[Tut3 Example1-1]] : Volume Viewer
+### [[Tut3 Example1.1]] : Volume Viewer
 * VTK를 활용한 Volume Viewer 구현
 
 ### [[Tut3 Example1-2]] : Volume Viewer with Transfer Function
