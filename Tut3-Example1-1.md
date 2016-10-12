@@ -379,9 +379,9 @@ class Volume_0_1(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 
 
 # How to run an App
-이전의 Example과 마찬가지로 Cloud 기반의 Application을 구성하기 위하여 2대의 Machine 환경이 필요합니다.
-하나의 Machine에서는 Coordinator를 실행할 것이며, 다른 하나의 Machine에서는 Application을 실행 할 것입니다.
-따라서, 2대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.
-(하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator와 Application 모두 실행 가능)  
+  본 예제를 가장 이상적으로 이해하기 위해서는 3대의 Machine 환경을 필요로 합니다.
+하나의 Machine에서는 Coordinator를 실행할 것이며, 다른 하나의 Machine에서는 Manager를, 또다른 하나의 Machine에서는 Application을 실행 할 것입니다.
+따라서, 3대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.
+(하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator, Manager, Application 모두 실행 가능)  
 
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1.png]]
