@@ -126,6 +126,8 @@ class Cone(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 # How to run an App
 이전의 Example과 마찬가지로 Cloud 기반의 Application을 구성하기 위하여 2대의 Machine 환경이 필요합니다. 하나의 Machine에서는 Coordinator를 실행할 것이며, 다른 하나의 Machine에서는 Application을 실행 할 것입니다. 따라서, 2대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다. (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator와 Application 모두 실행 가능)
 
+이전 Example에서 작성한 cycoord_cfg.py, cyapp_cfg.py 파일에서 cycode_prefix의 값을 example3의 위치로 변경하면 됩니다.
+
 ##### cycoord_cfg.py / cyapp_cfg.py
 ```python
 cycode_prefix = '_tutorials._tutorial1.example3'
