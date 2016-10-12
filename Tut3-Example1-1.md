@@ -389,7 +389,7 @@ class Volume_0_1(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 ex) ```server_addr = ('211.106.178.85', 8080)```
 * ```run_mgr``` : True로 설정하여 Coordinator에서 Manager를 생성
 * ```cycode_prefix``` : Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* ```cyres_path``` : Coordinator에서 Dicom을 Load할 경우, 사용 될 Dicom Data가 위치한 위치를 에 입력
+* ```cyres_path``` : Coordinator에서 Dicom을 Load할 경우, 사용 될 Dicom Data 위치 입력
 
 ##### cycoord_cfg.py
 ```python
@@ -411,7 +411,7 @@ ex) ```server_addr = ('211.106.178.85', 8090)```
 * ```coord_addr``` : Manager로 사용 되고 있는 Machine에서 Coordinator 접속 정보를 에 입력  
 ex) ```coord_addr = ('211.106.178.85', 8080)```
 * ```cycode_prefix``` : Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* ```cyres_path``` : Manager에서 Dicom을 Load할 경우, 사용 될 Dicom Data가 위치한 위치를 에 입력
+* ```cyres_path``` : Manager에서 Dicom을 Load할 경우, 사용 될 Dicom Data 위치 입력
 
 ##### cymgr_cfg.py
 ```python
@@ -429,7 +429,7 @@ cyres_path = '_cyres'
 ### app_cfg 설정
 * ```coord_addr``` : Coodinator로 사용 되고 있는 Machine의 접속정보를 에 입력
 * ```cycode_prefix``` : Tutorial 예제가 포함되어 있는 경로 지정 ('/' 대신 '.'으로 디렉토리 구분)
-* ```cyres_path``` : Application 에서 Dicom을 Load할 경우, 사용 될 Dicom Data가 위치한 위치를 에 입력
+* ```cyres_path``` : Application 에서 Dicom을 Load할 경우, 사용 될 Dicom Data 위치 입력
 * ```app``` : 실행 할 app 이름과 args, kwds 입력  
  - args에 data 위치 입력
 
