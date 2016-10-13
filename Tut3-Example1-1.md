@@ -384,6 +384,7 @@ class Volume_0_1(cy_vtk.Vtk_image_holder, metaclass=Block_meta):
 하나의 Machine에서는 Coordinator를 실행할 것이며, 다른 하나의 Machine에서는 Manager를, 또다른 하나의 Machine에서는 Application을 실행 할 것입니다.
 따라서, 3대의 Machine 환경에서 실행 가능하도록 환경이 구축되어 있어야 합니다.
 (하지만, 편의상 Tutorial 시연을 위해 하나의 Machine에서 Coordinator, Manager, Application 모두 실행 가능)  
+또한 Reader Block가 위치한 coord/mgr/app machine에 Dicom Data가 위치해 있어야 합니다.
 
 ### coord_cfg 설정
 * ```server_addr``` : Coordinator로 사용 되고 있는 Machine에서 자신의 IP와 사용 가능한 Port를 에 입력  
