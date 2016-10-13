@@ -44,6 +44,7 @@ Reader, Volume Block을 구현 할 것이며, 이를 활용하는 Main Block을 
 * **D**(Data) :  
  - load할 dicom data를 argument로 받도록 지정  
  - reader에서 data를 사용하도록 지정  
+ - 'reader' Block이 위치한 coord/mgr/app machine에 data가 위치해 있어야 함
 * **R**(Reference) :  
  - 'main' Block에서 'reader' Block을 'reader' 라는 별칭으로 사용
  - 'main' Block에서 'volume' Block을 'volume' 라는 별칭으로 사용  
