@@ -27,11 +27,11 @@ Reader, Volume Block을 구현 할 것이며, 이를 활용하는 Main Block을 
 ### Pipeline
 [[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1_1_Pipeline2.png]]
 
-
-# Implementation
+### Implementation
 * SimpleITK를 이용한 Dicom Read
 * VTK를 활용한 Volume Render 결과 출력
 * Transfer Function의 Preset 활용
+
 
 # Application Specification
 
