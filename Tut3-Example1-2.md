@@ -1,1 +1,1 @@
-[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1_2_Pipeline.png]]
+[[https://github.com/lazy5f/cyhub/blob/master/Images/Tutorials/Tutorial3/Tut3_Ex1_2_Pipeline2.png]]
